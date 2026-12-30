@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Checkout | Bite & Bliss{% endblock %}
+{% block content %}
+<div class="page-title"><p class="eyebrow">ALMOST THERE</p><h1>Delivery details</h1><p>Enter your details to place the order.</p></div>
+<div class="checkout-card"><form method="post">
+  <label>Full name<input name="customer_name" required placeholder="Your name"></label>
+  <label>Phone number<input name="phone" required type="tel" placeholder="10-digit mobile number"></label>
+  <label>Delivery address<textarea name="address" required rows="4" placeholder="House number, street, area..."></textarea></label>
+  <div class="total-line"><span>Order total</span><strong>₹{{ '%.0f'|format(total) }}</strong></div>
+  <button class="button full" type="submit">Place order</button>
+</form></div>
+{% endblock %}

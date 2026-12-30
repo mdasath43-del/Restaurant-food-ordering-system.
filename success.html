@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Order placed | Bite & Bliss{% endblock %}
+{% block content %}
+<div class="empty success-box"><div>🎉</div><p class="eyebrow">ORDER CONFIRMED</p><h1>Thank you!</h1><p>Your order has been saved successfully.</p><div class="order-number">Order #{{ order_id }} · Total ₹{{ '%.0f'|format(total) }}</div><a class="button" href="{{ url_for('index') }}">Back to menu</a></div>
+{% endblock %}

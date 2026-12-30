@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Your Cart | Bite & Bliss{% endblock %}
+{% block content %}
+<div class="page-title"><p class="eyebrow">YOUR ORDER</p><h1>Shopping cart</h1><p>Check your items before checkout.</p></div>
+{% if rows %}
+<form method="post" action="{{ url_for('update_cart') }}">
+  <div class="cart-list">
+  {% for row in rows %}
+    <div class="cart-row"><div><h3>{{ row.item.name }}</h3><p>₹{{ '%.0f'|format(row.item.price) }} each</p></div>
+      <label>Qty <input type="number" min="0" max="20" name="qty_{{ row.item.id }}" value="{{ row.qty }}"></label>
+      <strong>₹{{ '%.0f'|format(row.subtotal) }}</strong>
+    </div>
+  {% endfor %}
+  </div>
+  <div class="cart-actions"><button class="button secondary" type="submit">Update cart</button><h2>Total: ₹{{ '%.0f'|format(total) }}</h2></div>
+</form>
+<a class="button" href="{{ url_for('checkout') }}">Proceed to checkout →</a>
+{% else %}
+<div class="empty"><div>🛍️</div><h2>Your cart is empty</h2><p>Add something tasty from the menu.</p><a class="button" href="{{ url_for('index') }}">Browse menu</a></div>
+{% endif %}
+{% endblock %}
